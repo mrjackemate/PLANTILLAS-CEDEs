@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Hojas — CEDE Peto</title>
+  <style>
+    :root {
+      --guinda: #7a1c3b;
+      --guinda-oscuro: #521026;
+      --guinda-claro: #9c274d;
+      --guinda-suave: rgba(122, 28, 59, 0.08);
+      --oro: #c59b27;
+      --oro-brillo: #e0b742;
+      --oro-suave: rgba(197, 155, 39, 0.16);
+      --fondo: #eef2f6;
+      --superficie: #ffffff;
+      --texto: #17202e;
+      --texto-sec: #526071;
+      --borde: #d9e0e8;
+      --exito-bg: #ecf8f0;
+      --exito-txt: #14532d;
+      --exito-borde: #86efac;
+      --error-bg: #fef2f2;
+      --error-txt: #7f1d1d;
+      --error-borde: #fca5a5;
+      --carga-bg: #eff6ff;
+      --carga-txt: #1e3a8a;
+      --carga-borde: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--fondo);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(122, 28, 59, 0.09), transparent 38%),
+        radial-gradient(circle at 90% 85%, rgba(197, 155, 39, 0.12), transparent 40%),
+        linear-gradient(to right, rgba(23, 32, 46, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 32, 46, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+
+    .escenario {
+      width: 100%;
+      max-width: 1160px;
+      display: grid;
+      grid-template-columns: 265px minmax(420px, 540px) 265px;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1020px) {
+      .escenario {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+      }
+    }
+
+    .panel-lateral {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 30px -15px rgba(23, 32, 46, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-lateral::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--guinda), var(--oro));
+    }
+
+    /* Identidad y Logo CEDE Peto */
+    .bloque-logo {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .marco-logo {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--borde);
+      box-shadow: 0 8px 20px -8px rgba(122, 28, 59, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+    }
+
+    .marco-logo::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 21px;
+      border: 1px dashed rgba(197, 155, 39, 0.55);
+      pointer-events: none;
+    }
+
+    .marco-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-oscuro) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .titulo-sede {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--guinda);
+      margin: 0 0 3px;
+    }
+
+    .desc-sede {
+      font-size: 12px;
+      color: var(--texto-sec);
+      margin: 0;
+    }
+
+    /* Pasos del flujo en panel izquierdo */
+    .lista-pasos {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .titulo-seccion-lat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--texto-sec);
+      margin: 0 0 4px;
+    }
+
+    .item-paso {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .num-paso {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--guinda-suave);
+      color: var(--guinda);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(122, 28, 59, 0.16);
+    }
+
+    .texto-paso strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--texto);
+      margin-bottom: 2px;
+    }
+
+    .texto-paso span {
+      display: block;
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: var(--texto-sec);
+    }
+
+    .nota-lateral {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--texto-sec);
+    }
+
+    /* Tarjeta central (Formulario) */
+    .contenedor {
+      background: var(--superficie);
+      border-radius: 16px;
+      border: 1px solid var(--borde);
+      box-shadow:
+        0 22px 45px -15px rgba(23, 32, 46, 0.16),
+        0 2px 6px rgba(23, 32, 46, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .franja-superior {
+      height: 5px;
+      background: linear-gradient(90deg, var(--guinda-oscuro) 0%, var(--guinda) 55%, var(--oro) 100%);
+    }
+
+    .encabezado {
+      padding: 24px 28px 18px;
+      background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .insignia {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--guinda);
+      background: var(--guinda-suave);
+      border: 1px solid rgba(122, 28, 59, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pulso {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--oro);
+      animation: latido 2.2s infinite ease-in-out;
+    }
+
+    @keyframes latido {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.2); }
+      50% { box-shadow: 0 0 0 6px rgba(197, 155, 39, 0.05); }
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--texto);
+    }
+
+    .subtitulo-encabezado {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--texto-sec);
+    }
+
+    .cuerpo {
+      padding: 24px 28px 26px;
+    }
+
+    .campo {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--texto);
+      margin-bottom: 8px;
+    }
+
+    .etiqueta-paso {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--guinda);
+      background: var(--guinda-suave);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--texto);
+      background: #fcfcfd;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #9aa5b4;
+    }
+
+    input[type="text"]:hover {
+      border-color: #c2cbd6;
+    }
+
+    input[type="text"]:focus {
+      background: #ffffff;
+      border-color: var(--guinda);
+      box-shadow: 0 0 0 4px rgba(122, 28, 59, 0.12);
+    }
+
+    .ayuda {
+      font-size: 12px;
+      color: var(--texto-sec);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .btn-principal {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--guinda) 0%, var(--guinda-oscuro) 100%);
+      border: 1px solid var(--guinda-oscuro);
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px -4px rgba(82, 16, 38, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-principal:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -5px rgba(82, 16, 38, 0.5);
+      filter: brightness(1.04);
+    }
+
+    .btn-principal:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: girar 0.75s linear infinite;
+      display: none;
+    }
+
+    .btn-principal.cargando .spinner {
+      display: inline-block;
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    .estado {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .estado.cargando {
+      display: block;
+      background: var(--carga-bg);
+      color: var(--carga-txt);
+      border-color: var(--carga-borde);
+    }
+
+    .estado.exito {
+      display: block;
+      background: var(--exito-bg);
+      color: var(--exito-txt);
+      border-color: var(--exito-borde);
+    }
+
+    .estado.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-txt);
+      border-color: var(--error-borde);
+    }
+
+    .acciones-resultado {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .estado a {
+      color: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 1px;
+    }
+
+    .pie {
+      padding: 12px 28px;
+      background: #f8fafc;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--texto-sec);
+    }
+
+    .borde-oro {
+      color: #8f6d10;
+      font-weight: 700;
+    }
+
+    /* Panel derecho: vista previa esquemática y telemetría visual */
+    .tarjeta-metrica {
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta-metrica-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--guinda);
+      margin-bottom: 6px;
+    }
+
+    .chip-activo {
+      font-size: 10px;
+      font-weight: 700;
+      color: #166534;
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .tarjeta-metrica p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--texto-sec);
+    }
+
+    /* Mini esquema visual de la hoja generada */
+    .esquema-hoja {
+      margin: 10px auto 0;
+      width: 132px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 9px 9px;
+      box-shadow: 0 6px 14px -8px rgba(23, 32, 46, 0.25);
+    }
+
+    .esquema-cabecera {
+      height: 10px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--guinda), var(--oro));
+      margin-bottom: 8px;
+    }
+
+    .esquema-foto {
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      margin-bottom: 5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .esquema-foto::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      animation: barrido 3.4s infinite ease-in-out;
+    }
+
+    @keyframes barrido {
+      0% { transform: translateX(-100%); }
+      60%, 100% { transform: translateX(100%); }
+    }
+
+    .esquema-subtitulo {
+      margin-top: 6px;
+      height: 12px;
+      border-radius: 3px;
+      background: #f7f5f0;
+      border: 1px solid var(--oro);
+    }
+
+    .pie-derecho {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--texto-sec);
+      padding-top: 12px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .barra-ondas {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .barra-ondas span {
+      width: 3px;
+      background: var(--guinda);
+      border-radius: 2px;
+      animation: onda 1.4s infinite ease-in-out;
+    }
+
+    .barra-ondas span:nth-child(2) { animation-delay: 0.2s; background: var(--oro); }
+    .barra-ondas span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes onda {
+      0%, 100% { height: 5px; }
+      50% { height: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="escenario">
+    <!-- PANEL IZQUIERDO: Identidad CEDE Peto + Flujo -->
+    <aside class="panel-lateral" aria-label="Identidad y pasos del proceso">
+      <div>
+        <div class="bloque-logo">
+          <div class="marco-logo">
+            <img
+              src="URL_DE_TU_LOGO_CEDE_PETO"
+              alt="Logo CEDE Peto"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="logo-fallback" aria-hidden="true">CP</div>
+          </div>
+          <h2 class="titulo-sede">CEDE Peto</h2>
+          <p class="desc-sede">Centro de Desarrollo Educativo · Yucatán</p>
+        </div>
+
+        <div class="lista-pasos">
+          <p class="titulo-seccion-lat">Flujo operativo</p>
+
+          <div class="item-paso">
+            <span class="num-paso">1</span>
+            <div class="texto-paso">
+              <strong>Carpeta depurada</strong>
+              <span>Verifica que coordinación ya autorizó las fotos en Drive.</span>
+            </div>
+          </div>
+
+          <div class="item-paso">
+            <span class="num-paso">2</span>
+            <div class="texto-paso">
+              <strong>Subtítulo del evento</strong>
+              <span>Se integra en un recuadro debajo de cada grupo de fotos.</span>
+            </div>
+          </div>
+
+          <div class="item-paso">
+            <span class="num-paso">3</span>
+            <div class="texto-paso">
+              <strong>Salida lista para redes</strong>
+              <span>Se genera una subcarpeta con las imágenes finales en PNG.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota-lateral">
+        Las fotografías originales de la carpeta principal no se borran ni se alteran.
+      </div>
+    </aside>
+
+    <!-- PANEL CENTRAL: Formulario principal -->
+    <main class="contenedor">
+      <div>
+        <div class="franja-superior"></div>
+
+        <header class="encabezado">
+          <div class="insignia">
+            <span class="pulso"></span>
+            <span>Módulo Digital · Difusión de Eventos</span>
+          </div>
+          <h1>Generador de Hojas de Eventos</h1>
+          <p class="subtitulo-encabezado">
+            Pega el enlace de la carpeta de Google Drive con las fotos autorizadas y escribe el subtítulo que llevará cada hoja.
+          </p>
+        </header>
+
+        <div class="cuerpo">
+          <form id="formGenerar">
+            <div class="campo">
+              <label for="enlaceCarpeta">
+                <span>Enlace de la carpeta de fotografías</span>
+                <span class="etiqueta-paso">Paso 1</span>
+              </label>
+              <input
+                id="enlaceCarpeta"
+                name="enlaceCarpeta"
+                type="text"
+                placeholder="https://drive.google.com/drive/folders/..."
+                required
+              />
+              <div class="ayuda">
+                Acepta el enlace completo de compartir carpeta de Google Drive.
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="subtitulo">
+                <span>Subtítulo de la hoja</span>
+                <span class="etiqueta-paso">Paso 2</span>
+              </label>
+              <input
+                id="subtitulo"
+                name="subtitulo"
+                type="text"
+                placeholder="Ejemplo: Entrega de plantas"
+              />
+              <div class="ayuda">
+                Aparecerá centrado dentro de un recuadro en la parte inferior de cada hoja.
+              </div>
+            </div>
+
+            <button id="btnGenerar" class="btn-principal" type="submit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="texto-btn">Generar hojas</span>
+            </button>
+          </form>
+
+          <div id="estado" class="estado" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <footer class="pie">
+        <span>Google Slides &amp; Drive Automation</span>
+        <span class="borde-oro">CEDE PETO</span>
+      </footer>
+    </main>
+
+    <!-- PANEL DERECHO: Vista esquemática y especificaciones -->
+    <aside class="panel-lateral" aria-label="Especificaciones de salida">
+      <div>
+        <p class="titulo-seccion-lat">Distribución automática</p>
+
+        <div class="tarjeta-metrica">
+          <div class="tarjeta-metrica-top">
+            <span>Lotes adaptativos</span>
+            <span class="chip-activo">Activo</span>
+          </div>
+          <p>Agrupa hasta <strong>3 fotos por hoja</strong> y ajusta automáticamente el cierre si sobran 1 o 2 imágenes.</p>
+
+          <div class="esquema-hoja" aria-hidden="true" title="Vista esquemática de distribución">
+            <div class="esquema-cabecera"></div>
+            <div class="esquema-foto"></div>
+            <div class="esquema-foto"></div>
+            <div class="esquema-foto"></div>
+            <div class="esquema-subtitulo"></div>
+          </div>
+        </div>
+
+        <div class="tarjeta-metrica">
+          <div class="tarjeta-metrica-top">
+            <span>Subcarpeta aislada</span>
+          </div>
+          <p>Crea <code>Publicacion_FB_...</code> dentro de tu carpeta con la presentación y los archivos <code>Hoja_01.png</code> listos.</p>
+        </div>
+      </div>
+
+      <div class="pie-derecho">
+        <div class="barra-ondas" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <span>Motor de generación listo</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const form = document.getElementById("formGenerar");
+    const btn = document.getElementById("btnGenerar");
+    const textoBtn = btn.querySelector(".texto-btn");
+    const estado = document.getElementById("estado");
+
+    function mostrarEstado(tipo, html) {
+      estado.className = "estado " + tipo;
+      estado.innerHTML = html;
+    }
+
+    function escaparHtml(texto) {
+      return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const enlaceCarpeta = document.getElementById("enlaceCarpeta").value.trim();
+      const subtitulo = document.getElementById("subtitulo").value.trim();
+
+      btn.disabled = true;
+      btn.classList.add("cargando");
+      textoBtn.textContent = "Generando hojas e imágenes...";
+      mostrarEstado(
+        "cargando",
+        "Procesando fotografías, creando subcarpeta y exportando hojas. Esto puede tomar unos segundos..."
+      );
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          btn.disabled = false;
+          btn.classList.remove("cargando");
+          textoBtn.textContent = "Generar hojas";
+
+          if (!res || !res.ok) {
+            mostrarEstado("error", escaparHtml((res && res.mensaje) || "No se pudo completar la operación."));
+            return;
+          }
+
+          mostrarEstado(
+            "exito",
+            "<strong>Proceso completado con éxito</strong><br>" +
+            "Subcarpeta: <strong>" + escaparHtml(res.nombreSubcarpeta) + "</strong><br>" +
+            "Fotos procesadas: " + escaparHtml(res.totalFotos) +
+            " · Hojas: " + escaparHtml(res.hojasGeneradas) +
+            " · Imágenes: " + escaparHtml(res.imagenesExportadas) + "<br>" +
+            "Subtítulo: " + escaparHtml(res.subtitulo) +
+            '<div class="acciones-resultado">' +
+              '<a href="' + escaparHtml(res.urlSubcarpeta) + '" target="_blank" rel="noopener">Abrir subcarpeta con imágenes</a>' +
+              '<a href="' + escaparHtml(res.urlPresentacion) + '" target="_blank" rel="noopener">Abrir presentación</a>' +
+            "</div>"
+          );
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false;
+          btn.classList.remove("cargando");
+          textoBtn.textContent = "Generar hojas";
+          mostrarEstado(
+            "error",
+            "Error de conexión con Apps Script: " + escaparHtml(err && err.message ? err.message : err)
+          );
+        })
+        .procesarSolicitudWeb({
+          enlaceCarpeta: enlaceCarpeta,
+          subtitulo: subtitulo
+        });
+    });
+  </script>
+</body>
+</html>
