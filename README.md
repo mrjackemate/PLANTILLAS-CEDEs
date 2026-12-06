@@ -1,16 +1,21 @@
-# PLANTILLAS-CEDEs
+# Generador de Hojas de Eventos — CEDE Peto
 
-Herramienta en Google Slides y Google Apps Script para estandarizar y agilizar la creación de hojas gráficas de eventos en los Centros de Desarrollo Educativo (CEDEs), a partir de carpetas de fotografías en Google Drive y un subtítulo por hoja.
+Aplicación web desarrollada en **Google Apps Script** (`HtmlService` y `SlidesApp`) para automatizar la creación de hojas de difusión visual y su exportación en formato **PNG** a partir de carpetas fotográficas de **Google Drive** en el **Centro de Desarrollo Educativo (CEDE Peto)**.
 
-## Propósito
-Reducir el tiempo operativo y evitar cuellos de botella en la difusión de actividades de cada CEDE, permitiendo que el personal operativo (recepción, secretaría o Recursos Humanos) genere las piezas de forma sencilla mediante un enlace de carpeta y un subtítulo.
+## Propósito y beneficio operativo
 
-## Flujo de trabajo (por evento)
-1. **Carpeta y permisos:** Una persona designada crea la carpeta del evento en Google Drive y comparte el enlace para subir fotos.
-2. **Carga de fotografías:** Quienes participan suben las imágenes a esa carpeta y avisan en el grupo.
-3. **Depuración:** Coordinación revisa la carpeta, deja solo las fotos autorizadas y confirma que están listas.
-4. **Generación desde Web App:** La persona asignada entra a la Web App de su sede, pega el enlace de la carpeta, escribe el subtítulo del evento y pulsa **Generar hojas**.
-5. **Salida en subcarpeta:** Las hojas y las imágenes resultantes quedan organizadas en una subcarpeta dentro de la carpeta del evento, listas para su publicación en Facebook.
+* **Estandarización visual:** Aplica la plantilla institucional de CEDE Peto y ajusta automáticamente las fotografías respetando proporciones, márgenes y subtítulo centrado en recuadro.
+* **Selección flexible por hoja:** Permite elegir entre **1 y 4 fotografías por hoja** según el tipo de evento y el ritmo visual deseado, validando el rango permitido antes de generar.
+* **Entrega lista para difusión:** Crea automáticamente una subcarpeta (`Publicacion_FB_...`) dentro de la carpeta del evento con la presentación de Google Slides y las imágenes `Hoja_01.png`, `Hoja_02.png`, etc., listas para publicar.
+* **Ahorro de tiempo operativo:** Reduce el armado manual diapositiva por diapositiva, la descarga o captura individual de imágenes y el renombrado repetitivo.
 
-## Estado actual
-En fase piloto y validación en **CEDE Peto**, como base para documentar y replicar en los CEDEs.
+## Flujo de uso
+
+1. Ingresar el **enlace de la carpeta de Google Drive** con las fotografías seleccionadas del evento.
+2. Escribir el **subtítulo** que aparecerá en el recuadro inferior (opcional; si se deja vacío, se omite el recuadro).
+3. Indicar **cuántas fotos por hoja** se desean (mínimo `1`, máximo `4`).
+4. Hacer clic en **Generar hojas** y abrir los enlaces generados hacia la subcarpeta y la presentación.
+
+## Créditos y alcance
+
+CEDE Peto · Diseño y desarrollo: Ing. José Luis Sánchez Conrado · Uso interno para difusión educativa © 2026
