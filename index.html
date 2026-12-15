@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Generador de Hojas — CEDEs Yucatán</title>
+  <link id="faviconCEDE" rel="icon" type="image/png" href="https://github.com/mrjackemate/PLANTILLAS-CEDEs/blob/main/logo-cede-peto.png?raw=true" />
+  <link id="appleIconCEDE" rel="apple-touch-icon" href="https://github.com/mrjackemate/PLANTILLAS-CEDEs/blob/main/logo-cede-peto.png?raw=true" />
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { margin: 0; padding: 24px 18px; background-color: #7a1c3b; color: #17202e; min-height: 100vh; }
@@ -167,7 +169,11 @@
       document.getElementById("nombreCEDELateral").textContent = n;
       document.getElementById("usuarioCEDELateral").textContent = "Usuario: " + d.usuario;
       document.getElementById("tituloPrincipal").textContent = n + " · Difusión de Eventos";
-      if (d.urlLogo) { const img = document.getElementById("logoCEDE"); img.style.display = "block"; document.getElementById("fallbackCEDE").style.display = "none"; img.src = d.urlLogo; }
+      if (d.urlLogo) {
+        const img = document.getElementById("logoCEDE"); img.style.display = "block"; document.getElementById("fallbackCEDE").style.display = "none"; img.src = d.urlLogo;
+        document.getElementById("faviconCEDE").href = d.urlLogo;
+        document.getElementById("appleIconCEDE").href = d.urlLogo;
+      }
       vistaLogin.classList.add("oculto"); vistaApp.classList.remove("oculto");
     }
     function cerrarSesion() {
