@@ -9,10 +9,11 @@
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { margin: 0; padding: 24px 18px 16px; background-color: #7a1c3b; color: #17202e; min-height: 100vh; display: flex; flex-direction: column; }
-    .escenario { width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 260px minmax(400px, 1fr) 260px; gap: 20px; align-items: start; }
+    .escenario { width: 100%; max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 260px minmax(400px, 1fr) 310px; gap: 20px; align-items: start; }
     .login-wrap { width: 100%; max-width: 540px; margin: 18px auto 24px; }
-    @media (max-width: 980px) { .escenario { grid-template-columns: 1fr; max-width: 560px; } }
-    .panel, .centro { background: #ffffff; border: 1px solid #d9e0e8; border-top: 8px solid #c59b27; border-radius: 16px; padding: 28px; box-shadow: 0 16px 34px -12px rgba(0,0,0,.38); }
+    @media (max-width: 1020px) { .escenario { grid-template-columns: 1fr; max-width: 580px; } }
+    .panel, .centro { background: #ffffff; border: 1px solid #d9e0e8; border-top: 8px solid #c59b27; border-radius: 16px; padding: 24px; box-shadow: 0 16px 34px -12px rgba(0,0,0,.38); }
+    .login-wrap .centro { padding: 28px; }
     .logo-wrap { text-align: center; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
     .login-wrap .logo-box { width: 255px; height: 170px; margin: 0 auto 14px; border: 1.5px solid #d9e0e8; border-radius: 14px; padding: 6px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .escenario .logo-box { width: 168px; height: 112px; margin: 0 auto 12px; border: 1.5px solid #d9e0e8; border-radius: 14px; padding: 6px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -28,16 +29,19 @@
     .insignia { display: block; width: fit-content; margin: 0 auto 14px; font-size: 24px; line-height: 1.25; font-weight: 700; text-align: center; color: #7a1c3b; background: #fdf2f6; border: 1px solid #f3c6d4; padding: 8px 18px; border-radius: 14px; }
     h1 { margin: 0 0 6px; font-size: 22px; color: #17202e; }
     .desc { margin: 0 0 22px; font-size: 13.5px; line-height: 1.5; color: #526071; }
-    .campo { margin-bottom: 18px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #17202e; }
-    input[type="text"], input[type="password"], input[type="number"] { width: 100%; padding: 12px 14px; font-size: 14.5px; border: 1.5px solid #cbd5e1; border-radius: 10px; color: #17202e; background: #fff; }
-    input:focus { outline: none; border-color: #7a1c3b; }
+    .campo { margin-bottom: 16px; }
+    label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #17202e; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea { width: 100%; padding: 11px 13px; font-size: 14px; border: 1.5px solid #cbd5e1; border-radius: 9px; color: #17202e; background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #7a1c3b; }
+    textarea { resize: vertical; min-height: 76px; font-size: 12.5px; line-height: 1.45; }
     .ayuda { margin-top: 5px; font-size: 12px; color: #64748b; }
-    .btn { width: 100%; padding: 13px 16px; font-size: 15.5px; font-weight: 700; color: #fff; background: #7a1c3b; border: 0; border-radius: 10px; cursor: pointer; }
+    .btn { width: 100%; padding: 12px 16px; font-size: 15px; font-weight: 700; color: #fff; background: #7a1c3b; border: 0; border-radius: 9px; cursor: pointer; }
     .btn:hover:not(:disabled) { background: #521026; }
     .btn:disabled { opacity: .7; cursor: not-allowed; }
     .btn-sec { width: 100%; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: #7a1c3b; background: #fdf2f6; border: 1px solid #f3c6d4; border-radius: 8px; cursor: pointer; margin-top: 8px; }
     .btn-sec:hover { background: #fce7ef; }
+    .btn-mini { width: 100%; padding: 8px 10px; font-size: 12px; font-weight: 600; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; margin-top: 6px; }
+    .btn-mini:hover { background: #e2e8f0; }
     .estado { margin-top: 16px; padding: 13px 15px; border-radius: 9px; font-size: 13px; line-height: 1.5; display: none; }
     .estado.cargando { display: block; background: #eff6ff; color: #1e3a8a; border: 1px solid #93c5fd; }
     .estado.exito { display: block; background: #ecfdf5; color: #14532d; border: 1px solid #86efac; }
@@ -47,7 +51,21 @@
     .caja-info { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.45; color: #475569; }
     .caja-info strong { display: block; color: #7a1c3b; margin-bottom: 4px; }
     .caja-cambio-pass { margin-top: 14px; padding: 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; display: none; }
-    .pie-pagina { width: 100%; max-width: 1180px; margin: auto auto 0; padding-top: 18px; text-align: center; font-size: 11.5px; line-height: 1.4; color: #e6c25f; font-weight: 500; opacity: .92; }
+    .separador-lat { border: 0; border-top: 1px solid #e2e8f0; margin: 16px 0; }
+    details.faq-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; font-size: 12px; color: #475569; }
+    details.faq-item summary { font-weight: 600; color: #17202e; cursor: pointer; line-height: 1.35; list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: #7a1c3b; font-weight: 800; font-size: 14px; line-height: 1.1; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 7px 0 0; line-height: 1.45; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+    .soporte-box { background: #fdf2f6; border: 1px solid #f3c6d4; border-radius: 10px; padding: 12px; }
+    .soporte-box .campo { margin-bottom: 10px; }
+    .soporte-box label { font-size: 12px; margin-bottom: 4px; color: #334155; }
+    .soporte-box select, .soporte-box input[type="text"] { padding: 8px 10px; font-size: 12.5px; }
+    .ayuda-login { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12px; color: #64748b; }
+    .ayuda-login a { color: #7a1c3b; font-weight: 600; text-decoration: none; }
+    .ayuda-login a:hover { text-decoration: underline; }
+    .pie-pagina { width: 100%; max-width: 1220px; margin: auto auto 0; padding-top: 18px; text-align: center; font-size: 11.5px; line-height: 1.4; color: #e6c25f; font-weight: 500; opacity: .92; }
     .oculto { display: none !important; }
   </style>
 </head>
@@ -85,6 +103,10 @@
         <button id="btnLogin" class="btn" type="submit">Ingresar</button>
       </form>
       <div id="estadoLogin" class="estado"></div>
+      <div class="ayuda-login">
+        ¿Problemas para ingresar o restablecer contraseña?
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=josesanchezconrado@gmail.com&su=Soporte%20Acceso%20-%20Generador%20CEDEs" target="_blank" rel="noopener">Contactar soporte</a>
+      </div>
     </section>
   </div>
 
@@ -144,6 +166,60 @@
       <p class="titulo-lat">Especificaciones</p>
       <div class="caja-info"><strong>Distribución por hoja</strong>Elige de <strong>1 a 4 fotografías</strong> por hoja; el diseño ajusta el tamaño automáticamente.</div>
       <div class="caja-info"><strong>Subcarpeta de salida</strong>Guarda la presentación y las imágenes PNG dentro de <code>Publicacion_FB_...</code> en la carpeta del evento.</div>
+
+      <hr class="separador-lat" />
+      <p class="titulo-lat">Preguntas frecuentes (FAQs)</p>
+      <details class="faq-item">
+        <summary>¿Qué permisos necesita la carpeta de Drive?</summary>
+        <p>Debe estar compartida con permiso de <strong>Editor</strong> para la cuenta administradora del sistema; sin ese permiso no se puede crear la subcarpeta ni guardar las imágenes.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Dónde quedan las imágenes para Facebook?</summary>
+        <p>Dentro de la misma carpeta del evento se crea <code>Publicacion_FB_...</code> con la presentación y los archivos PNG listos para descargar y publicar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Es obligatorio escribir un subtítulo?</summary>
+        <p>No. Si dejas vacío el campo de subtítulo, las hojas se generan sin el recuadro inferior de texto.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuántas fotos puedo poner por hoja?</summary>
+        <p>De <strong>1 a 4 fotografías</strong> por hoja (números enteros). El sistema acomoda el tamaño de cada foto automáticamente.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué pasa si es mi primer ingreso u olvidé mi clave?</summary>
+        <p>En el primer acceso (o al restablecer) te pedirá crear una contraseña de mínimo <strong>6 caracteres</strong>. Si la olvidas, envía un reporte abajo para restablecerla.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué hago si marca error de carpeta o conexión?</summary>
+        <p>Verifica que el enlace corresponda a una carpeta válida con fotografías y permiso de Editor. Si persiste, envíanos el detalle en el formulario de ayuda.</p>
+      </details>
+
+      <hr class="separador-lat" />
+      <p class="titulo-lat">Ayuda y soporte técnico</p>
+      <div class="soporte-box">
+        <div class="campo">
+          <label for="tipoSoporte">Motivo del reporte</label>
+          <select id="tipoSoporte">
+            <option value="Carpeta de Drive o permisos">Carpeta de Drive o permisos</option>
+            <option value="Error al generar hojas o PNG">Error al generar hojas o PNG</option>
+            <option value="Acceso o contraseña">Acceso o contraseña</option>
+            <option value="Diseño o visualización">Diseño o visualización</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="carpetaSoporte">Enlace de carpeta (opcional)</label>
+          <input id="carpetaSoporte" type="text" placeholder="Si aplica, pega el enlace de Drive" />
+        </div>
+        <div class="campo">
+          <label for="mensajeSoporte">Describe el problema</label>
+          <textarea id="mensajeSoporte" placeholder="Explica qué intentabas hacer y qué mensaje apareció..."></textarea>
+        </div>
+        <button id="btnSoporteGmail" class="btn" type="button" style="padding:9px 12px;font-size:13px;">Enviar por Gmail Web</button>
+        <button id="btnSoporteMailto" class="btn-sec" type="button">Abrir app de correo</button>
+        <button id="btnSoporteCopiar" class="btn-mini" type="button">Copiar mensaje para enviar</button>
+        <div id="estadoSoporte" class="estado" style="margin-top:10px;font-size:12px;"></div>
+      </div>
     </aside>
   </div>
 
@@ -153,6 +229,7 @@
     const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbzKoRuXGWrzJgxC5lkVYQTJuGmmoBiFlq8KaQbHK8C7UDSNnuxVW9_gTt0UnjbqeDx-eQ/exec";
     const STORAGE_KEY = "sesion_cede_yucatan";
     const LOGO_GENERAL_CEDE = "https://raw.githubusercontent.com/mrjackemate/PLANTILLAS-CEDEs/main/cede.jpeg";
+    const CORREO_SOPORTE = "josesanchezconrado@gmail.com";
     let sesionActual = null, modoCrearClave = false;
 
     const vistaLogin = document.getElementById("vistaLogin"), vistaApp = document.getElementById("vistaApp");
@@ -160,6 +237,7 @@
     const estadoLogin = document.getElementById("estadoLogin"), bloquePasswordActual = document.getElementById("bloquePasswordActual"), bloqueCrearClave = document.getElementById("bloqueCrearClave");
     const formGenerar = document.getElementById("formGenerar"), btnGenerar = document.getElementById("btnGenerar"), estado = document.getElementById("estado"), inputFotos = document.getElementById("fotosPorHoja");
     const btnTogglePass = document.getElementById("btnTogglePass"), btnLogout = document.getElementById("btnLogout"), panelCambiarPass = document.getElementById("panelCambiarPass"), btnGuardarPass = document.getElementById("btnGuardarPass"), estadoPass = document.getElementById("estadoPass");
+    const btnSoporteGmail = document.getElementById("btnSoporteGmail"), btnSoporteMailto = document.getElementById("btnSoporteMailto"), btnSoporteCopiar = document.getElementById("btnSoporteCopiar"), estadoSoporte = document.getElementById("estadoSoporte");
 
     function setEstadoEl(el, clase, html) { el.className = "estado " + clase; el.innerHTML = html; }
     function ocultarEstadoEl(el) { el.className = "estado"; el.innerHTML = ""; }
@@ -201,7 +279,7 @@
       document.getElementById("appleIconCEDE").href = LOGO_GENERAL_CEDE;
       bloqueCrearClave.classList.add("oculto"); bloquePasswordActual.classList.remove("oculto"); btnLogin.textContent = "Ingresar";
       document.getElementById("passwordLogin").value = ""; document.getElementById("nuevaPasswordInicial").value = ""; document.getElementById("confirmarPasswordInicial").value = "";
-      panelCambiarPass.style.display = "none"; ocultarEstadoEl(estadoLogin); ocultarEstadoEl(estado);
+      panelCambiarPass.style.display = "none"; ocultarEstadoEl(estadoLogin); ocultarEstadoEl(estado); ocultarEstadoEl(estadoSoporte);
       vistaApp.classList.add("oculto"); vistaLogin.classList.remove("oculto");
     }
     (function () {
@@ -257,6 +335,62 @@
       }).catch(err => { btnGuardarPass.disabled = false; setEstadoEl(estadoPass, "error", "Error de conexión: " + esc(err && err.message ? err.message : err)); });
     });
     btnLogout.addEventListener("click", cerrarSesion);
+
+    function construirDatosSoporte() {
+      const tipo = document.getElementById("tipoSoporte").value;
+      const carpeta = document.getElementById("carpetaSoporte").value.trim() || document.getElementById("enlaceCarpeta").value.trim();
+      const mensaje = document.getElementById("mensajeSoporte").value.trim();
+      if (!mensaje) {
+        setEstadoEl(estadoSoporte, "error", "Escribe una breve descripción del problema antes de enviar.");
+        document.getElementById("mensajeSoporte").focus();
+        return null;
+      }
+      ocultarEstadoEl(estadoSoporte);
+      const sede = (sesionActual && sesionActual.cede) ? sesionActual.cede : "No identificada";
+      const usuario = (sesionActual && sesionActual.usuario) ? sesionActual.usuario : "No identificado";
+      const asunto = "Soporte Generador CEDEs (" + sede + ") - " + tipo;
+      const cuerpo = [
+        "Reporte de soporte - Generador de Hojas de Eventos (CEDEs)",
+        "",
+        "Sede: " + sede,
+        "Usuario: " + usuario,
+        "Motivo: " + tipo,
+        "Carpeta de Drive: " + (carpeta || "No especificada"),
+        "",
+        "Descripción del problema:",
+        mensaje
+      ].join("\n");
+      return { asunto, cuerpo };
+    }
+
+    btnSoporteGmail.addEventListener("click", () => {
+      const datos = construirDatosSoporte();
+      if (!datos) return;
+      const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CORREO_SOPORTE) + "&su=" + encodeURIComponent(datos.asunto) + "&body=" + encodeURIComponent(datos.cuerpo);
+      window.open(url, "_blank", "noopener");
+      setEstadoEl(estadoSoporte, "exito", "Se abrió una pestaña de Gmail con el reporte listo para enviar.");
+    });
+
+    btnSoporteMailto.addEventListener("click", () => {
+      const datos = construirDatosSoporte();
+      if (!datos) return;
+      window.location.href = "mailto:" + encodeURIComponent(CORREO_SOPORTE) + "?subject=" + encodeURIComponent(datos.asunto) + "&body=" + encodeURIComponent(datos.cuerpo);
+    });
+
+    btnSoporteCopiar.addEventListener("click", () => {
+      const datos = construirDatosSoporte();
+      if (!datos) return;
+      const textoCompleto = "Para: " + CORREO_SOPORTE + "\nAsunto: " + datos.asunto + "\n\n" + datos.cuerpo;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textoCompleto).then(() => {
+          setEstadoEl(estadoSoporte, "exito", "Reporte copiado. Pégalo en tu correo o mensaje.");
+        }).catch(() => {
+          setEstadoEl(estadoSoporte, "error", "No se pudo copiar automáticamente. Usa Enviar por Gmail Web.");
+        });
+      } else {
+        setEstadoEl(estadoSoporte, "error", "Tu navegador no permite copiar automáticamente. Usa Enviar por Gmail Web.");
+      }
+    });
 
     formGenerar.addEventListener("submit", function (e) {
       e.preventDefault();
