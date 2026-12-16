@@ -52,6 +52,12 @@
     .caja-info strong { display: block; color: #7a1c3b; margin-bottom: 4px; }
     .caja-cambio-pass { margin-top: 14px; padding: 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; display: none; }
     .separador-lat { border: 0; border-top: 1px solid #e2e8f0; margin: 16px 0; }
+    details.faq-master { margin-bottom: 4px; }
+    details.faq-master > summary { list-style: none; cursor: pointer; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #7a1c3b; background: #fdf2f6; border: 1px solid #f3c6d4; border-radius: 9px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+    details.faq-master > summary::-webkit-details-marker { display: none; }
+    details.faq-master > summary::after { content: "+"; font-size: 16px; font-weight: 800; line-height: 1; color: #7a1c3b; }
+    details.faq-master[open] > summary { margin-bottom: 10px; }
+    details.faq-master[open] > summary::after { content: "−"; }
     details.faq-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; font-size: 12px; color: #475569; }
     details.faq-item summary { font-weight: 600; color: #17202e; cursor: pointer; line-height: 1.35; list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     details.faq-item summary::-webkit-details-marker { display: none; }
@@ -168,30 +174,32 @@
       <div class="caja-info"><strong>Subcarpeta de salida</strong>Guarda la presentación y las imágenes PNG dentro de <code>Publicacion_FB_...</code> en la carpeta del evento.</div>
 
       <hr class="separador-lat" />
-      <p class="titulo-lat">Preguntas frecuentes (FAQs)</p>
-      <details class="faq-item">
-        <summary>¿Qué permisos necesita la carpeta de Drive?</summary>
-        <p>Debe estar compartida con permiso de <strong>Editor</strong> para la cuenta administradora del sistema; sin ese permiso no se puede crear la subcarpeta ni guardar las imágenes.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Dónde quedan las imágenes para Facebook?</summary>
-        <p>Dentro de la misma carpeta del evento se crea <code>Publicacion_FB_...</code> con la presentación y los archivos PNG listos para descargar y publicar.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Es obligatorio escribir un subtítulo?</summary>
-        <p>No. Si dejas vacío el campo de subtítulo, las hojas se generan sin el recuadro inferior de texto.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cuántas fotos puedo poner por hoja?</summary>
-        <p>De <strong>1 a 4 fotografías</strong> por hoja (números enteros). El sistema acomoda el tamaño de cada foto automáticamente.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Qué pasa si es mi primer ingreso u olvidé mi clave?</summary>
-        <p>En el primer acceso (o al restablecer) te pedirá crear una contraseña de mínimo <strong>6 caracteres</strong>. Si la olvidas, envía un reporte abajo para restablecerla.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Qué hago si marca error de carpeta o conexión?</summary>
-        <p>Verifica que el enlace corresponda a una carpeta válida con fotografías y permiso de Editor. Si persiste, envíanos el detalle en el formulario de ayuda.</p>
+      <details class="faq-master">
+        <summary>Preguntas frecuentes (FAQs)</summary>
+        <details class="faq-item">
+          <summary>¿Qué permisos necesita la carpeta de Drive?</summary>
+          <p>Debe estar compartida con permiso de <strong>Editor</strong> para la cuenta administradora del sistema; sin ese permiso no se puede crear la subcarpeta ni guardar las imágenes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Dónde quedan las imágenes para Facebook?</summary>
+          <p>Dentro de la misma carpeta del evento se crea <code>Publicacion_FB_...</code> con la presentación y los archivos PNG listos para descargar y publicar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Es obligatorio escribir un subtítulo?</summary>
+          <p>No. Si dejas vacío el campo de subtítulo, las hojas se generan sin el recuadro inferior de texto.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuántas fotos puedo poner por hoja?</summary>
+          <p>De <strong>1 a 4 fotografías</strong> por hoja (números enteros). El sistema acomoda el tamaño de cada foto automáticamente.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué pasa si es mi primer ingreso u olvidé mi clave?</summary>
+          <p>En el primer acceso (o al restablecer) te pedirá crear una contraseña de mínimo <strong>6 caracteres</strong>. Si la olvidas, envía un reporte abajo para restablecerla.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué hago si marca error de carpeta o conexión?</summary>
+          <p>Verifica que el enlace corresponda a una carpeta válida con fotografías y permiso de Editor. Si persiste, envíanos el detalle en el formulario de ayuda.</p>
+        </details>
       </details>
 
       <hr class="separador-lat" />
