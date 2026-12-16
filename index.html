@@ -260,4 +260,10 @@
       setEstadoEl(estado, "cargando", "Procesando imágenes y generando presentación. Espera un momento...");
       llamarBackend({ accion: "generar", token: sesionActual ? sesionActual.token : "", enlaceCarpeta: enlaceCarpeta, subtitulo: subtitulo, fotosPorHoja: num }).then(res => {
         btnGenerar.disabled = false; btnGenerar.textContent = "Generar hojas";
-        if (!res || !res.ok) { if (res && res.sesionExpirada) { cerrarSesion(); setEstadoEl(estadoLogin, "error", res.mensaje); return; } setEstadoEl(estado, "error", esc((res && res.mensaje) || "No se pudo completar
+        if (!res || !res.ok) { if (res && res.sesionExpirada) { cerrarSesion(); setEstadoEl(estadoLogin, "error", res.mensaje); return; } setEstadoEl(estado, "error", esc((res && res.mensaje) || "No se pudo completar el proceso.")); return; }
+        setEstadoEl(estado, "exito", "<strong>Listo: hojas generadas</strong><br>Subcarpeta: <strong>" + esc(res.nombreSubcarpeta) + "</strong><br>Fotos: " + esc(res.totalFotos) + " · Por hoja: " + esc(res.fotosPorHoja) + " · Hojas: " + esc(res.hojasGeneradas) + " · PNG: " + esc(res.imagenesExportadas) + '<div class="links"><a href="' + esc(res.urlSubcarpeta) + '" target="_blank">Abrir subcarpeta</a><a href="' + esc(res.urlPresentacion) + '" target="_blank">Abrir presentación</a></div>');
+      }).catch(err => { btnGenerar.disabled = false; btnGenerar.textContent = "Generar hojas"; setEstadoEl(estado, "error", "Error de conexión: " + esc(err && err.message ? err.message : err)); });
+    });
+  </script>
+</body>
+</html>
