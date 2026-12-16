@@ -147,7 +147,7 @@
   <footer class="pie-pagina">CEDE Peto · Diseño y desarrollo: Ing. José Luis Sánchez Conrado · Uso interno para difusión educativa © 2026</footer>
 
   <script>
-    const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbz8DUSE7Ym4b9zsTPDjxMdVTZuFKoU89TVO3NefJKKPvMCOiOew5UhkawvGR8UaGBfiYg/exec";
+    const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbzKoRuXGWrzJgxC5lkVYQTJuGmmoBiFlq8KaQbHK8C7UDSNnuxVW9_gTt0UnjbqeDx-eQ/exec";
     const STORAGE_KEY = "sesion_cede_yucatan";
     let sesionActual = null, modoCrearClave = false;
 
@@ -166,4 +166,98 @@
     function aplicarSesionUI(d) {
       sesionActual = d; sessionStorage.setItem(STORAGE_KEY, JSON.stringify(d));
       const n = d.cede || "CEDE Peto";
-      const nombreOf
+      const nombreOficial = String(d.nombreCEDE || "").trim();
+      const elResponsable = document.getElementById("responsableCEDELateral");
+
+      document.getElementById("nombreCEDELateral").textContent = n;
+      if (nombreOficial) {
+        elResponsable.textContent = nombreOficial;
+        elResponsable.style.display = "block";
+      } else {
+        elResponsable.textContent = "";
+        elResponsable.style.display = "none";
+      }
+      document.getElementById("usuarioCEDELateral").textContent = "Usuario: " + d.usuario;
+      document.getElementById("tituloPrincipal").textContent = n + " · Difusión de Eventos";
+      if (d.urlLogo) {
+        const img = document.getElementById("logoCEDE"); img.style.display = "block"; document.getElementById("fallbackCEDE").style.display = "none"; img.src = d.urlLogo;
+        document.getElementById("faviconCEDE").href = d.urlLogo;
+        document.getElementById("appleIconCEDE").href = d.urlLogo;
+      }
+      vistaLogin.classList.add("oculto"); vistaApp.classList.remove("oculto");
+    }
+    function cerrarSesion() {
+      sesionActual = null; modoCrearClave = false; sessionStorage.removeItem(STORAGE_KEY);
+      const elResponsable = document.getElementById("responsableCEDELateral");
+      elResponsable.textContent = "";
+      elResponsable.style.display = "none";
+      bloqueCrearClave.classList.add("oculto"); bloquePasswordActual.classList.remove("oculto"); btnLogin.textContent = "Ingresar";
+      document.getElementById("passwordLogin").value = ""; document.getElementById("nuevaPasswordInicial").value = ""; document.getElementById("confirmarPasswordInicial").value = "";
+      panelCambiarPass.style.display = "none"; ocultarEstadoEl(estadoLogin); ocultarEstadoEl(estado);
+      vistaApp.classList.add("oculto"); vistaLogin.classList.remove("oculto");
+    }
+    (function () {
+      const g = sessionStorage.getItem(STORAGE_KEY);
+      if (g) { try { const p = JSON.parse(g); if (p && p.token) aplicarSesionUI(p); } catch (e) { sessionStorage.removeItem(STORAGE_KEY); } }
+    })();
+
+    formLogin.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const usuario = document.getElementById("usuarioLogin").value.trim();
+      if (!usuario) { setEstadoEl(estadoLogin, "error", "Ingresa el usuario asignado al CEDE."); return; }
+      btnLogin.disabled = true;
+      if (!modoCrearClave) {
+        setEstadoEl(estadoLogin, "cargando", "Verificando credenciales...");
+        llamarBackend({ accion: "login", usuario: usuario, password: document.getElementById("passwordLogin").value }).then(res => {
+          btnLogin.disabled = false;
+          if (!res || !res.ok) { setEstadoEl(estadoLogin, "error", esc((res && res.mensaje) || "No se pudo iniciar sesión.")); return; }
+          if (res.requiereCrearClave) {
+            modoCrearClave = true; bloquePasswordActual.classList.add("oculto"); bloqueCrearClave.classList.remove("oculto");
+            btnLogin.textContent = "Guardar contraseña e ingresar";
+            if (res.urlLogo) document.getElementById("logoLogin").src = res.urlLogo;
+            setEstadoEl(estadoLogin, "cargando", esc(res.mensaje)); return;
+          }
+          aplicarSesionUI({ token: res.token, cede: res.cede, nombreCEDE: res.nombreCEDE || "", usuario: res.usuario, urlLogo: res.urlLogo });
+        }).catch(err => { btnLogin.disabled = false; setEstadoEl(estadoLogin, "error", "Error de conexión: " + esc(err && err.message ? err.message : err)); });
+      } else {
+        const p1 = document.getElementById("nuevaPasswordInicial").value, p2 = document.getElementById("confirmarPasswordInicial").value;
+        if (p1.length < 6) { btnLogin.disabled = false; setEstadoEl(estadoLogin, "error", "La contraseña debe tener al menos 6 caracteres."); return; }
+        if (p1 !== p2) { btnLogin.disabled = false; setEstadoEl(estadoLogin, "error", "Las contraseñas no coinciden."); return; }
+        setEstadoEl(estadoLogin, "cargando", "Guardando contraseña...");
+        llamarBackend({ accion: "setPassword", usuario: usuario, nuevaPassword: p1 }).then(res => {
+          btnLogin.disabled = false;
+          if (!res || !res.ok) { setEstadoEl(estadoLogin, "error", esc((res && res.mensaje) || "No se pudo guardar la contraseña.")); return; }
+          modoCrearClave = false; bloqueCrearClave.classList.add("oculto"); bloquePasswordActual.classList.remove("oculto"); btnLogin.textContent = "Ingresar";
+          aplicarSesionUI({ token: res.token, cede: res.cede, nombreCEDE: res.nombreCEDE || "", usuario: res.usuario, urlLogo: res.urlLogo });
+        }).catch(err => { btnLogin.disabled = false; setEstadoEl(estadoLogin, "error", "Error de conexión: " + esc(err && err.message ? err.message : err)); });
+      }
+    });
+
+    btnTogglePass.addEventListener("click", () => { panelCambiarPass.style.display = panelCambiarPass.style.display === "block" ? "none" : "block"; ocultarEstadoEl(estadoPass); });
+    btnGuardarPass.addEventListener("click", () => {
+      const actual = document.getElementById("passActual").value, nueva = document.getElementById("passNueva").value, conf = document.getElementById("passConfirmar").value;
+      if (!actual) { setEstadoEl(estadoPass, "error", "Ingresa tu contraseña actual."); return; }
+      if (nueva.length < 6) { setEstadoEl(estadoPass, "error", "La nueva contraseña debe tener al menos 6 caracteres."); return; }
+      if (nueva !== conf) { setEstadoEl(estadoPass, "error", "La nueva contraseña y su confirmación no coinciden."); return; }
+      btnGuardarPass.disabled = true; setEstadoEl(estadoPass, "cargando", "Actualizando contraseña...");
+      llamarBackend({ accion: "changePassword", token: sesionActual ? sesionActual.token : "", passwordActual: actual, nuevaPassword: nueva }).then(res => {
+        btnGuardarPass.disabled = false;
+        if (!res || !res.ok) { if (res && res.sesionExpirada) { cerrarSesion(); return; } setEstadoEl(estadoPass, "error", esc((res && res.mensaje) || "No se pudo cambiar la contraseña.")); return; }
+        sesionActual.token = res.token; sessionStorage.setItem(STORAGE_KEY, JSON.stringify(sesionActual));
+        document.getElementById("passActual").value = ""; document.getElementById("passNueva").value = ""; document.getElementById("passConfirmar").value = "";
+        setEstadoEl(estadoPass, "exito", "Contraseña actualizada.");
+      }).catch(err => { btnGuardarPass.disabled = false; setEstadoEl(estadoPass, "error", "Error de conexión: " + esc(err && err.message ? err.message : err)); });
+    });
+    btnLogout.addEventListener("click", cerrarSesion);
+
+    formGenerar.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const enlaceCarpeta = document.getElementById("enlaceCarpeta").value.trim(), subtitulo = document.getElementById("subtitulo").value.trim();
+      const limpio = String(inputFotos.value).trim(), num = Number(limpio);
+      if (!enlaceCarpeta) { setEstadoEl(estado, "error", "Por favor ingresa el enlace de la carpeta de Google Drive."); document.getElementById("enlaceCarpeta").focus(); return; }
+      if (!/^-?\d+$/.test(limpio) || num < 1 || num > 4) { setEstadoEl(estado, "error", "Corrige la cantidad de fotos por hoja: debe ser un número entero entre 1 y 4."); inputFotos.focus(); return; }
+      btnGenerar.disabled = true; btnGenerar.textContent = "Generando hojas...";
+      setEstadoEl(estado, "cargando", "Procesando imágenes y generando presentación. Espera un momento...");
+      llamarBackend({ accion: "generar", token: sesionActual ? sesionActual.token : "", enlaceCarpeta: enlaceCarpeta, subtitulo: subtitulo, fotosPorHoja: num }).then(res => {
+        btnGenerar.disabled = false; btnGenerar.textContent = "Generar hojas";
+        if (!res || !res.ok) { if (res && res.sesionExpirada) { cerrarSesion(); setEstadoEl(estadoLogin, "error", res.mensaje); return; } setEstadoEl(estado, "error", esc((res && res.mensaje) || "No se pudo completar
