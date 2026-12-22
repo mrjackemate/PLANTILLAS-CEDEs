@@ -1,0 +1,86 @@
+[
+  {
+    "id": "peto",
+    "nombre": "CEDE Peto — Máximo Sabido Calderón",
+    "logo": "./logo-cede-peto.png",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "ticul",
+    "nombre": "CEDE Ticul",
+    "logo": "./ticul-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "yaxcaba",
+    "nombre": "CEDE Yaxcabá",
+    "logo": "./cede.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "tizimin",
+    "nombre": "CEDE Tizimín",
+    "logo": "./tizimin-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "tekax",
+    "nombre": "CEDE Tekax",
+    "logo": "./tekax-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "valladolid",
+    "nombre": "CEDE Valladolid",
+    "logo": "./valladolid-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "izamal",
+    "nombre": "CEDE Izamal",
+    "logo": "./izamal-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "motul",
+    "nombre": "CEDE Motul",
+    "logo": "./motul-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "hunucma",
+    "nombre": "CEDE Hunucmá",
+    "logo": "./hunucma-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "maxcanu",
+    "nombre": "CEDE Maxcanú",
+    "logo": "./maxcanu-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "inalambrica",
+    "nombre": "CEDE Inalámbrica",
+    "logo": "./inalambrica-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  },
+  {
+    "id": "paulo",
+    "nombre": "CEDE Paulo Freire",
+    "logo": "./paulo-logo.jpeg",
+    "templateId": "AQUI_EL_ID_DE_LA_PLANTILLA_SLIDES",
+    "activo": true
+  }
+]
